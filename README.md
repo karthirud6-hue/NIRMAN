@@ -1,6 +1,8 @@
-# Nirman: Construction Management Platform
+# Vethha Constructions: Construction Management Platform
 
-A construction management platform for an Indian construction business, covering projects, finances, vendors, site reports, documents and AI-assisted bill reading.
+Designed and developed by **RUDHRA KARTHIKEYAN** as a college project.
+
+A construction management platform for an Indian construction business, covering projects, finances, vendors, site reports, documents and analytics, with an assistant and machine-learning models that run in the browser.
 It's an installable, mobile-friendly PWA backed by Supabase (Postgres with Row Level Security).
 
 > The `legacy/` folder holds an earlier FastAPI prototype. It is **insecure and not used**. Do not deploy it.
@@ -32,6 +34,21 @@ npm run dev
 | `npm run db:restore-drill -- backups/<stamp>` | Restore a backup into a fresh database and reconcile counts, money totals and foreign keys |
 
 Deployment, PWA, security headers and backups: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## AI and data science
+
+All models are written from scratch in TypeScript and run in the browser: no paid service, and no business data leaves the app for an AI provider.
+
+| Feature | Method | Code |
+|---|---|---|
+| Assistant (plain-English questions) | Naive Bayes intent classifier, plus name, category and date matching | `src/features/assistant/engine.ts` |
+| Expense category suggestion | Naive Bayes on the description, scored by 5-fold cross-validation | `src/lib/ml/categoryModel.ts` |
+| Spending forecast | 3-month average, linear regression and Holt smoothing, chosen by error on past months | `src/lib/ml/stats.ts` |
+| Entries to double-check | Modified z-score (median absolute deviation) and duplicate detection | `src/lib/ml/stats.ts`, `src/features/analytics/data.ts` |
+| Vendor dependence | Pareto (ABC) analysis | `src/lib/ml/stats.ts` |
+| Project cost projection | Spending so far ÷ share of schedule elapsed | `src/features/analytics/data.ts` |
+
+The assistant looks up and calculates; it is not a generative chatbot. Models only suggest: they never create, change or approve a record.
 
 ## Layout
 
