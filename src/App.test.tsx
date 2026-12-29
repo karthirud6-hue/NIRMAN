@@ -67,3 +67,11 @@ describe('login form', () => {
     expect(screen.queryByText(/sign up|register|create account/i)).toBeNull();
   });
 });
+
+describe('credits page', () => {
+  it('opens without signing in and names the developer and company', async () => {
+    renderAt('/credits');
+    expect(await screen.findByRole('heading', { name: 'RUDHRA KARTHIKEYAN' })).toBeTruthy();
+    expect(screen.getByText(/built for Vethha Constructions/)).toBeTruthy();
+  });
+});
