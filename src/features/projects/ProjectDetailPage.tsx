@@ -41,7 +41,7 @@ export function ProjectDetailPage() {
     return (
       <EmptyState title="Project not found">
         It may not exist, or you may not be assigned to it.{' '}
-        <Link to="/projects" className="text-amber-700 hover:underline">
+        <Link to="/projects" className="text-link hover:underline">
           Back to projects
         </Link>
       </EmptyState>
@@ -96,7 +96,7 @@ export function ProjectDetailPage() {
             {can('finance.create_expense') && !archived && (
               <Link
                 to={`/finance/new?type=expense&project=${p.id}`}
-                className="inline-flex min-h-11 items-center rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700"
+                className="inline-flex min-h-11 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
               >
                 Add expense
               </Link>

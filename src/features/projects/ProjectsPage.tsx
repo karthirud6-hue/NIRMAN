@@ -104,10 +104,10 @@ export function ProjectsPage() {
             placeholder="Search name, code or address"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-base"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-surface pl-9 pr-3 text-base"
           />
         </div>
-        <div role="group" aria-label="Filter by status" className="flex gap-1 overflow-x-auto pb-1">
+        <div role="group" aria-label="Filter by status" className="flex gap-1.5 overflow-x-auto p-1">
           {filters.map(([key, label]) => (
             <button
               key={key}
@@ -116,7 +116,7 @@ export function ProjectsPage() {
               onClick={() => setFilter(key)}
               className={cx(
                 'min-h-10 shrink-0 rounded-full px-3 text-sm font-medium',
-                filter === key ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50',
+                filter === key ? 'bg-brand-700 text-white' : 'bg-surface text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50',
               )}
             >
               {label}
@@ -142,7 +142,7 @@ export function ProjectsPage() {
             <li key={p.id}>
               <Link
                 to={`/projects/${p.id}`}
-                className="block rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 hover:ring-amber-400 focus-visible:outline-2 focus-visible:outline-amber-600"
+                className="block rounded-xl bg-surface p-4 shadow-sm ring-1 ring-slate-200 hover:ring-link focus-visible:outline-2 focus-visible:outline-link"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

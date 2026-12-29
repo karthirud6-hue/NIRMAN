@@ -96,9 +96,9 @@ export function ProjectForm({ initial, showBudget, submitLabel, onSubmit, onCanc
           name="description"
           rows={3}
           defaultValue={initial?.description ?? ''}
-          className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-base shadow-sm focus:outline-2 focus:outline-amber-500"
+          className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-base shadow-sm focus:outline-2 focus:outline-link"
         />
-        {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description}</p>}
+        {errors.description && <p className="mt-1 text-sm text-red-700">{errors.description}</p>}
       </div>
       <div className="flex gap-2 sm:col-span-2">
         <Button type="submit" loading={saving}>
