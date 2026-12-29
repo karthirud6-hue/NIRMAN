@@ -46,7 +46,7 @@ export function SiteReportsPage() {
           can('site_updates.create') && (
             <Link
               to={`/site-reports/new${project ? `?project=${project}` : ''}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
             >
               <Plus className="size-4" aria-hidden /> Today's report
             </Link>
@@ -65,7 +65,7 @@ export function SiteReportsPage() {
               ))}
           </SelectField>
           <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input type="checkbox" className="size-5 accent-amber-600" checked={blockersOnly} onChange={(e) => setBlockersOnly(e.target.checked)} />
+            <input type="checkbox" className="size-5 accent-brand-600" checked={blockersOnly} onChange={(e) => setBlockersOnly(e.target.checked)} />
             Only reports with blockers
           </label>
         </div>
@@ -77,7 +77,7 @@ export function SiteReportsPage() {
       <ul className="space-y-3">
         {rows.map((r) => (
           <li key={r.id}>
-            <Link to={`/site-reports/${r.id}`} className="block rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 hover:ring-amber-400">
+            <Link to={`/site-reports/${r.id}`} className="block rounded-xl bg-surface p-4 shadow-sm ring-1 ring-slate-200 hover:ring-link">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold text-slate-900">
                   {formatDate(r.report_date)} · {r.project?.name}
@@ -109,7 +109,7 @@ export function SiteReportsPage() {
       </ul>
       {reports.status === 'ready' && reports.data.length > limit && (
         <div className="mt-4 text-center">
-          <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="min-h-11 rounded-lg px-4 text-sm font-semibold text-amber-700 hover:bg-amber-50">
+          <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="min-h-11 rounded-lg px-4 text-sm font-semibold text-link hover:bg-brand-50">
             Show more
           </button>
         </div>

@@ -43,7 +43,7 @@ export function SiteReportDetailPage() {
   if (!report.data) {
     return (
       <EmptyState title="Report not found">
-        <Link to="/site-reports" className="text-amber-700 hover:underline">
+        <Link to="/site-reports" className="text-link hover:underline">
           Back to site reports
         </Link>
       </EmptyState>
