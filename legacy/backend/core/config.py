@@ -1,4 +1,5 @@
 import os
+import secrets
 from pydantic_settings import BaseSettings
 from typing import Optional
 
@@ -8,7 +9,8 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     
     # Security
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "nirman-super-secret-key-change-in-production-2026-safe-key-998811")
+    SECRET_KEY: str = os.getenv("SECRET_KEY") or secrets.token_hex(32)  # random per run unless set
+    DEMO_USER_PASSWORD: str = ""  # needed only to create the demo users
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     

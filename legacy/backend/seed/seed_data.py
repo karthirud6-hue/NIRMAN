@@ -5,6 +5,7 @@ and two strictly isolated projects: Building A (Shivalik Heights) & Building B (
 """
 
 from datetime import datetime, date, timedelta, timezone
+from backend.core.config import settings
 from backend.core.database import engine, Base, SessionLocal
 from backend.core.security import hash_password
 from backend.models.user import User
@@ -19,6 +20,10 @@ from backend.models.site_report import DailySiteReport
 from backend.services.calc_engine import BENCHMARK_RATES
 
 def init_db():
+    # Never keep a password in the code: choose one locally before seeding.
+    demo_password = settings.DEMO_USER_PASSWORD
+    if not demo_password:
+        raise RuntimeError("Set DEMO_USER_PASSWORD before seeding the demo users")
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
 
@@ -27,7 +32,7 @@ def init_db():
     if not owner:
         owner = User(
             email="owner@shreeramconstructions.in",
-            hashed_password=hash_password("Owner@2026!"),
+            hashed_password=hash_password(demo_password),
             full_name="Rajesh Sharma (Owner & Managing Director)",
             phone="+91 98201 11223",
             role="owner",
@@ -39,7 +44,7 @@ def init_db():
     if not engineer:
         engineer = User(
             email="engineer@shreeramconstructions.in",
-            hashed_password=hash_password("Engineer@2026!"),
+            hashed_password=hash_password(demo_password),
             full_name="Er. Amit Deshmukh, B.E. Civil",
             phone="+91 98202 22334",
             role="engineer",
@@ -51,7 +56,7 @@ def init_db():
     if not supervisor:
         supervisor = User(
             email="supervisor@shreeramconstructions.in",
-            hashed_password=hash_password("Supervisor@2026!"),
+            hashed_password=hash_password(demo_password),
             full_name="Sunil Patil (Senior Site Supervisor)",
             phone="+91 98203 33445",
             role="supervisor",
@@ -63,7 +68,7 @@ def init_db():
     if not accounts:
         accounts = User(
             email="accounts@shreeramconstructions.in",
-            hashed_password=hash_password("Accounts@2026!"),
+            hashed_password=hash_password(demo_password),
             full_name="Pooja Verma (Accounts Officer)",
             phone="+91 98204 44556",
             role="accounts",

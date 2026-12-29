@@ -113,10 +113,10 @@ Open your browser at `http://127.0.0.1:5173/`.
 
 | Role | Email | Password |
 |---|---|---|
-| **Business Owner / CEO** | `owner@shreeramconstructions.in` | `Owner@2026!` |
-| **Project Manager / Engineer** | `engineer@shreeramconstructions.in` | `Engineer@2026!` |
-| **Site Supervisor** | `supervisor@shreeramconstructions.in` | `Supervisor@2026!` |
-| **Accounts / Office Staff** | `accounts@shreeramconstructions.in` | `Accounts@2026!` |
+| **Business Owner / CEO** | `owner@shreeramconstructions.in` | your `DEMO_USER_PASSWORD` |
+| **Project Manager / Engineer** | `engineer@shreeramconstructions.in` | your `DEMO_USER_PASSWORD` |
+| **Site Supervisor** | `supervisor@shreeramconstructions.in` | your `DEMO_USER_PASSWORD` |
+| **Accounts / Office Staff** | `accounts@shreeramconstructions.in` | your `DEMO_USER_PASSWORD` |
 
 *(Use the Quick RBAC Role switcher in the bottom of the sidebar to immediately test permissions for each persona).*
 
@@ -139,7 +139,7 @@ Test coverage includes:
 
 ## 🛡️ 8. Production Deployment & Security
 
-1. **Environment Variables**: Copy `.env.example` to `.env` and set a strong `SECRET_KEY`.
+1. **Environment Variables**: Copy `.env.example` to `.env` and set a strong `SECRET_KEY` and your own `DEMO_USER_PASSWORD` (required before the first run, which creates the demo users). Never commit `.env`.
 2. **PostgreSQL**: In production, change `DATABASE_URL` to point to a managed PostgreSQL cluster.
 3. **Backup Instructions**:
    - For SQLite: Copy `backend/construction.db` to encrypted offsite backup daily.

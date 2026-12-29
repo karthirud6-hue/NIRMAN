@@ -23,17 +23,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async function loadUser() {
       const storedToken = getAuthToken();
       if (!storedToken) {
-        // Auto-login as Owner by default for development/eval
-        try {
-          const res = await api.login({ username: 'owner@shreeramconstructions.in', password: 'Owner@2026!' });
-          setAuthToken(res.access_token);
-          setTokenState(res.access_token);
-          setUser(res.user);
-        } catch (e) {
-          console.error("Auto login failed", e);
-        } finally {
-          setIsLoading(false);
-        }
+        setIsLoading(false);
         return;
       }
 
@@ -70,15 +60,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const switchRoleQuick = async (newRole: UserRole) => {
-    const roleMap: Record<UserRole, { email: string; pass: string }> = {
-      owner: { email: 'owner@shreeramconstructions.in', pass: 'Owner@2026!' },
-      engineer: { email: 'engineer@shreeramconstructions.in', pass: 'Engineer@2026!' },
-      supervisor: { email: 'supervisor@shreeramconstructions.in', pass: 'Supervisor@2026!' },
-      accounts: { email: 'accounts@shreeramconstructions.in', pass: 'Accounts@2026!' },
+    const roleMap: Record<UserRole, string> = {
+      owner: 'owner@shreeramconstructions.in',
+      engineer: 'engineer@shreeramconstructions.in',
+      supervisor: 'supervisor@shreeramconstructions.in',
+      accounts: 'accounts@shreeramconstructions.in',
     };
-    const cred = roleMap[newRole];
-    if (cred) {
-      await login(cred.email, cred.pass);
+    const email = roleMap[newRole];
+    const pass = window.prompt(`Password for ${email}`);
+    if (pass) {
+      await login(email, pass);
     }
   };
 
