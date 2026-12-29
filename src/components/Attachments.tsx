@@ -103,7 +103,7 @@ export function Attachments({ title, filter, target, canUpload, emptyText = 'No 
                 aria-label="Document type"
                 value={docType}
                 onChange={(e) => setDocType(e.target.value as UploadTarget['documentType'])}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                className="min-h-11 rounded-lg border border-slate-300 bg-surface px-2 text-sm"
               >
                 {typeOptions.map((t) => (
                   <option key={t} value={t}>

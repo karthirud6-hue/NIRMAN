@@ -13,8 +13,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ variant = 'primary', loading = false, className, children, disabled, ...rest }: ButtonProps) {
   const styles = {
-    primary: 'bg-amber-600 text-white hover:bg-amber-700 focus-visible:outline-amber-600',
-    secondary: 'bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 focus-visible:outline-slate-500',
+    primary: 'bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-link',
+    secondary: 'bg-surface text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 focus-visible:outline-slate-500',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600',
     ghost: 'text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-500',
   }[variant];
@@ -52,8 +52,8 @@ export function TextField({ label, error, hint, className, ...rest }: FieldProps
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
         className={cx(
-          'mt-1 block min-h-11 w-full rounded-lg border bg-white px-3 text-base text-slate-900 shadow-sm',
-          'focus:outline-2 focus:outline-offset-0 focus:outline-amber-500',
+          'mt-1 block min-h-11 w-full rounded-lg border bg-surface px-3 text-base text-slate-900 shadow-sm',
+          'focus:outline-2 focus:outline-offset-0 focus:outline-link',
           error ? 'border-red-500' : 'border-slate-300',
         )}
       />
@@ -63,7 +63,7 @@ export function TextField({ label, error, hint, className, ...rest }: FieldProps
         </p>
       )}
       {error && (
-        <p id={`${id}-err`} className="mt-1 text-sm text-red-600">
+        <p id={`${id}-err`} className="mt-1 text-sm text-red-700">
           {error}
         </p>
       )}
@@ -89,14 +89,14 @@ export function SelectField({
         {...rest}
         aria-invalid={error ? true : undefined}
         className={cx(
-          'mt-1 block min-h-11 w-full rounded-lg border bg-white px-3 text-base text-slate-900 shadow-sm',
-          'focus:outline-2 focus:outline-amber-500',
+          'mt-1 block min-h-11 w-full rounded-lg border bg-surface px-2 text-base text-slate-900 shadow-sm',
+          'focus:outline-2 focus:outline-link',
           error ? 'border-red-500' : 'border-slate-300',
         )}
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-700">{error}</p>}
     </div>
   );
 }
@@ -136,9 +136,9 @@ export function FullPageSpinner() {
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+        <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
         {description && <p className="mt-1 text-sm text-slate-600">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -147,7 +147,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cx('rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6', className)}>{children}</section>;
+  return <section className={cx('rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-slate-200 sm:p-6', className)}>{children}</section>;
 }
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
