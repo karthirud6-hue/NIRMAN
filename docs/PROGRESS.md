@@ -1,6 +1,6 @@
 # Progress
 
-_Last updated: 2026-11-12_
+_Last updated: 2026-12-28_
 
 ## Milestone checklist
 
@@ -110,6 +110,21 @@ _Last updated: 2026-11-12_
 - **https://app.vethha.workers.dev** is published via `npm run deploy` (checks first). Live security headers, routing, PWA files and Edge Function CORS were verified; zero CSP violations in headless Edge.
 - Fix found while checking live: the host answers missing `/assets/*` files with `index.html`. The service worker now refuses to cache HTML as an asset (cache version v2).
 - VETHHA CONSTRUCTION is marked real. Still to do in the app: archive ABC CONSTRUCTION (Platform page), and archive the test project "house" (the CEO does this).
+
+## Spending insights (2026-12-17)
+
+- Reports now highlights large monthly spending spikes, concentrated expense categories, and active projects nearing or exceeding budget.
+- Signals use existing permission-checked report aggregates and exact paise arithmetic; they are explainable thresholds, not AI-generated advice or forecasts.
+- External AI remains gated on provider, cost and data-sharing approval (see PRODUCT_REQUIREMENTS.md).
+
+## Redesign, assistant and analytics (2026-12-28)
+
+- App renamed from Nirman to Vethha Constructions (screens, icons, install name). Backup file markers and the saved-business key keep the old name so existing backups and sessions still work.
+- New blueprint theme with a dark mode, a self-hosted typeface, a redesigned sign-in page and a Home dashboard with money figures, alerts, budgets and site reports.
+- Assistant and Analytics pages (both need `finance.view_all`), and category suggestions on the New expense form. Methods are listed in the README.
+- Everything runs in the browser, so the free-only decision holds and no data goes to an AI provider. The bill reader (Milestone F) still needs provider approval.
+- Public Credits page at `/credits`; it contains no business data.
+- No database changes. Published to https://app.vethha.workers.dev on 2026-12-29.
 
 ## Next
 
