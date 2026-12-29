@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Spinner } from './components/ui';
 import { configError } from './lib/supabase';
@@ -6,6 +6,7 @@ import { AppLayout } from './app/AppLayout';
 import { ErrorBoundary } from './app/ErrorBoundary';
 import { AuthProvider } from './features/auth/AuthProvider';
 import { ForgotPasswordPage, LoginPage, SetPasswordPage } from './features/auth/AuthPages';
+import { CreditsPage } from './features/credits/CreditsPage';
 import { AdminPage } from './features/admin/AdminPage';
 import { HomePage } from './features/home/HomePage';
 import { ProjectDetailPage } from './features/projects/ProjectDetailPage';
@@ -31,24 +32,29 @@ import {
   WorkspaceGate,
 } from './features/workspace/guards';
 
-// Charts are heavy; load them only when someone opens Reports.
+// Charts and models are heavy; load them only when someone opens those pages.
 // If a new version was deployed while this tab was open, the old chunk no longer exists: reload once.
-const ReportsPage = lazy(() =>
-  import('./features/reports/ReportsPage').then(
-    (m) => {
-      sessionStorage.removeItem('chunk-reload');
-      return { default: m.ReportsPage };
-    },
-    (err: unknown) => {
-      if (navigator.onLine && !sessionStorage.getItem('chunk-reload')) {
-        sessionStorage.setItem('chunk-reload', '1');
-        window.location.reload();
-        return new Promise<never>(() => {});
-      }
-      throw err;
-    },
-  ),
-);
+function lazyPage(load: () => Promise<{ default: ComponentType }>) {
+  return lazy(() =>
+    load().then(
+      (m) => {
+        sessionStorage.removeItem('chunk-reload');
+        return m;
+      },
+      (err: unknown) => {
+        if (navigator.onLine && !sessionStorage.getItem('chunk-reload')) {
+          sessionStorage.setItem('chunk-reload', '1');
+          window.location.reload();
+          return new Promise<never>(() => {});
+        }
+        throw err;
+      },
+    ),
+  );
+}
+const ReportsPage = lazyPage(() => import('./features/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const AnalyticsPage = lazyPage(() => import('./features/analytics/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const AssistantPage = lazyPage(() => import('./features/assistant/AssistantPage').then((m) => ({ default: m.AssistantPage })));
 
 export default function App() {
   if (configError) return <ConfigError missing={configError} />;
@@ -60,6 +66,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/set-password" element={<SetPasswordPage />} />
+          <Route path="/credits" element={<CreditsPage />} />
           <Route element={<RequireAuth />}>
             <Route
               element={
@@ -157,6 +164,26 @@ export default function App() {
                     </RequirePermission>
                   }
                 />
+                <Route
+                  path="analytics"
+                  element={
+                    <RequirePermission anyOf={['finance.view_all']}>
+                      <Suspense fallback={<Spinner />}>
+                        <AnalyticsPage />
+                      </Suspense>
+                    </RequirePermission>
+                  }
+                />
+                <Route
+                  path="assistant"
+                  element={
+                    <RequirePermission anyOf={['finance.view_all']}>
+                      <Suspense fallback={<Spinner />}>
+                        <AssistantPage />
+                      </Suspense>
+                    </RequirePermission>
+                  }
+                />
                 <Route path="profile" element={<ProfilePage />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
@@ -173,7 +200,7 @@ function NotFound() {
   return (
     <div className="py-16 text-center">
       <h1 className="text-lg font-semibold">Page not found</h1>
-      <Link to="/" className="mt-2 inline-block text-amber-700 hover:underline">
+      <Link to="/" className="mt-2 inline-block text-link hover:underline">
         Go home
       </Link>
     </div>
