@@ -1,7 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { HardHat } from 'lucide-react';
+import { BrandLockup, Elevation, ThemeToggle } from '../../components/Brand';
 import { Alert, Button, TextField } from '../../components/ui';
+import { BRAND, DEVELOPER } from '../../lib/brand';
 import { friendlyError } from '../../lib/errors';
 import { db } from '../../lib/supabase';
 import { useAuth } from './AuthProvider';
@@ -9,16 +10,27 @@ import { emailSchema, fieldErrors, loginSchema, newPasswordSchema } from './sche
 
 function AuthShell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-slate-100 px-4 py-10">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 flex items-center justify-center gap-2 text-slate-900">
-          <HardHat className="size-8 text-amber-600" aria-hidden />
-          <span className="text-2xl font-bold">Nirman</span>
+    <main className="grid min-h-dvh grid-rows-[auto_1fr] bg-page lg:grid-rows-1 lg:grid-cols-[1.15fr_1fr]">
+      <div className="drafting-grid relative flex flex-col overflow-hidden bg-ink p-6 text-white lg:p-12">
+        <BrandLockup />
+        <Elevation className="mx-auto my-auto hidden w-full max-w-xl text-white/70 lg:block" />
+        <div className="mt-6 max-w-md lg:mt-0">
+          <p className="hidden font-bold text-balance [font-stretch:112%] lg:block lg:text-4xl">{BRAND}</p>
+          <p className="mt-2 text-sm text-white/75 lg:text-base">Projects, daily site reports and accounts, in one place.</p>
         </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <h1 className="mb-4 text-lg font-semibold">{title}</h1>
+      </div>
+      <div className="relative flex flex-col items-center justify-center px-4 py-10">
+        <ThemeToggle className="absolute top-3 right-3 text-slate-600 hover:bg-slate-100" />
+        <div className="my-auto w-full max-w-sm">
+          <h1 className="mb-6 text-2xl font-bold">{title}</h1>
           {children}
         </div>
+        <p className="mt-10 text-center text-xs text-slate-500">
+          Designed and developed by{' '}
+          <Link to="/credits" className="font-medium text-slate-700 hover:underline">
+            {DEVELOPER}
+          </Link>
+        </p>
       </div>
     </main>
   );
@@ -63,7 +75,7 @@ export function LoginPage() {
           Sign in
         </Button>
         <p className="text-center text-sm">
-          <Link to="/forgot-password" className="font-medium text-amber-700 hover:underline">
+          <Link to="/forgot-password" className="font-medium text-link hover:underline">
             Forgot password?
           </Link>
         </p>
@@ -112,7 +124,7 @@ export function ForgotPasswordPage() {
         </form>
       )}
       <p className="mt-4 text-center text-sm">
-        <Link to="/login" className="font-medium text-amber-700 hover:underline">
+        <Link to="/login" className="font-medium text-link hover:underline">
           Back to sign in
         </Link>
       </p>
@@ -133,7 +145,7 @@ export function SetPasswordPage() {
       <AuthShell title="Link expired">
         <Alert tone="warning">This link is invalid or has expired. Ask for a new invitation or request a password reset.</Alert>
         <p className="mt-4 text-center text-sm">
-          <Link to="/forgot-password" className="font-medium text-amber-700 hover:underline">
+          <Link to="/forgot-password" className="font-medium text-link hover:underline">
             Request a reset link
           </Link>
         </p>
