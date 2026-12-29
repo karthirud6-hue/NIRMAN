@@ -87,11 +87,11 @@ export function VendorsPage() {
             placeholder="Search name, contact or phone"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-base"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-surface pl-9 pr-3 text-base"
           />
         </div>
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" className="size-5 accent-amber-600" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
+          <input type="checkbox" className="size-5 accent-brand-600" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
           Show inactive
         </label>
       </div>
@@ -102,7 +102,7 @@ export function VendorsPage() {
         <EmptyState title={data.data.vendors.length === 0 ? 'No vendors yet' : 'No vendors match'} />
       )}
       {visible.length > 0 && (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl bg-surface shadow-sm ring-1 ring-slate-200">
           {visible.map((v) => {
             const balance = data.status === 'ready' ? data.data.balances.get(v.id) : undefined;
             return (

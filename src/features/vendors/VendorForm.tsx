@@ -76,7 +76,7 @@ export function VendorForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
         inputMode="decimal"
         defaultValue={initial?.opening_balance ?? ''}
         error={errors.opening_balance}
-        hint="Amount you already owed this vendor before using Nirman. Leave blank if none."
+        hint="Amount you already owed this vendor before using this app. Leave blank if none."
       />
       <TextField label="Opening balance as of" name="opening_balance_date" type="date" defaultValue={initial?.opening_balance_date ?? ''} />
       <TextField label="Notes" name="notes" defaultValue={initial?.notes ?? ''} className="sm:col-span-2" />

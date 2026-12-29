@@ -57,7 +57,7 @@ export function VendorDetailPage() {
   if (!data.data) {
     return (
       <EmptyState title="Vendor not found">
-        <Link to="/vendors" className="text-amber-700 hover:underline">
+        <Link to="/vendors" className="text-link hover:underline">
           Back to vendors
         </Link>
       </EmptyState>
