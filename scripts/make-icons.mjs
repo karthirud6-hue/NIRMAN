@@ -1,10 +1,10 @@
-// Generates the PWA icons in public/ (no image dependencies): a slate tile with an amber skyline.
+// Generates the PWA icons in public/ (no image dependencies): a blueprint-navy tile with a marigold skyline.
 // Usage: node scripts/make-icons.mjs
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-const BG = [15, 23, 42]; // slate-900, matches theme_color
-const FG = [245, 158, 11]; // amber-500
+const BG = [11, 42, 66]; // --color-ink, matches theme_color
+const FG = [245, 173, 39]; // --color-marigold
 const BASE = [248, 250, 252]; // slate-50
 
 // Glyph in a unit box: three buildings (with windows) on a ground line.
