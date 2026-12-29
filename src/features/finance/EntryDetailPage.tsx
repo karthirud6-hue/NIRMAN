@@ -49,7 +49,7 @@ export function EntryDetailPage() {
     return (
       <EmptyState title="Entry not found">
         It may not exist, or you may not have access to it.{' '}
-        <Link to="/finance" className="text-amber-700 hover:underline">
+        <Link to="/finance" className="text-link hover:underline">
           Back to finance
         </Link>
       </EmptyState>
@@ -105,7 +105,7 @@ export function EntryDetailPage() {
           <Card>
             <dl className="grid gap-4 text-sm sm:grid-cols-2">
               <Item label="Project">
-                <Link to={`/projects/${e.project_id}`} className="text-amber-700 hover:underline">
+                <Link to={`/projects/${e.project_id}`} className="text-link hover:underline">
                   {e.project?.name}
                 </Link>
               </Item>
@@ -115,7 +115,7 @@ export function EntryDetailPage() {
               {isExpense && (
                 <Item label="Vendor">
                   {e.vendor_id ? (
-                    <Link to={`/vendors/${e.vendor_id}`} className="text-amber-700 hover:underline">
+                    <Link to={`/vendors/${e.vendor_id}`} className="text-link hover:underline">
                       {e.vendor?.name}
                     </Link>
                   ) : (
@@ -134,7 +134,7 @@ export function EntryDetailPage() {
               )}
               {e.corrects_entry_id && (
                 <Item label="Corrects">
-                  <Link to={`/finance/${e.corrects_entry_id}`} className="text-amber-700 hover:underline">
+                  <Link to={`/finance/${e.corrects_entry_id}`} className="text-link hover:underline">
                     Voided entry
                   </Link>
                 </Item>
@@ -171,7 +171,7 @@ export function EntryDetailPage() {
               <p className="mt-1 text-sm text-slate-600">Enter the correct expense as a new entry. Both are kept in history.</p>
               <Link
                 to={`/finance/new?type=expense&project=${e.project_id}`}
-                className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold ring-1 ring-slate-300 hover:bg-slate-50"
+                className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-surface px-4 text-sm font-semibold ring-1 ring-slate-300 hover:bg-slate-50"
               >
                 New expense
               </Link>

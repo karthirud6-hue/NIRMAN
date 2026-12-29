@@ -67,7 +67,7 @@ export function FinancePage() {
             {can('finance.create_expense') && (
               <Link
                 to="/finance/new?type=expense"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
               >
                 <Plus className="size-4" aria-hidden /> Expense
               </Link>
@@ -75,7 +75,7 @@ export function FinancePage() {
             {can('finance.create_income') && (
               <Link
                 to="/finance/new?type=income"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-surface px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50"
               >
                 <Plus className="size-4" aria-hidden /> Income
               </Link>
@@ -103,7 +103,7 @@ export function FinancePage() {
               }}
               className={cx(
                 'min-h-11 rounded-lg px-4 text-sm font-semibold',
-                tab === key ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300',
+                tab === key ? 'bg-brand-700 text-white' : 'bg-surface text-slate-700 ring-1 ring-slate-300',
               )}
             >
               {label}
@@ -161,7 +161,7 @@ export function FinancePage() {
         </EmptyState>
       )}
       {rows.length > 0 && (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl bg-surface shadow-sm ring-1 ring-slate-200">
           {rows.map((e) => {
             const st = ENTRY_STATUS[e.status] ?? { label: e.status, tone: 'slate' as const };
             const pay = e.entry_type === 'expense' && e.status === 'approved' ? paymentState(e.amount, e.paid_amount) : null;
@@ -200,7 +200,7 @@ export function FinancePage() {
           <button
             type="button"
             onClick={() => setLimit((l) => l + PAGE_SIZE)}
-            className="min-h-11 rounded-lg px-4 text-sm font-semibold text-amber-700 hover:bg-amber-50"
+            className="min-h-11 rounded-lg px-4 text-sm font-semibold text-link hover:bg-brand-50"
           >
             Show more
           </button>
