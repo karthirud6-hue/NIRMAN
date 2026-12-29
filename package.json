@@ -20,6 +20,7 @@
     "deploy": "npm run check && wrangler deploy"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
     "@supabase/supabase-js": "^2.119.0",
     "lucide-react": "^1.70.0",
     "react": "^19.3.1",
