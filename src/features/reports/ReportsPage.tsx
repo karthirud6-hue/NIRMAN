@@ -3,24 +3,21 @@ import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Alert, Card, PageHeader, SelectField, Spinner, TextField } from '../../components/ui';
 import { financialYear, formatINR } from '../../lib/format';
+import { compactINR, shortMonth } from '../../lib/money-display';
 import { db } from '../../lib/supabase';
 import { must, useAsync } from '../../lib/useAsync';
 import { useWorkspace } from '../workspace/WorkspaceProvider';
 import { categoryLabel, percent, toPaise } from '../finance/constants';
+import { buildSpendingInsights } from './insights';
 
-// Validated categorical slots 1-2 (dataviz reference palette, light surface).
-const SERIES_EXPENSE = '#2a78d6';
-const SERIES_INCOME = '#eb6834';
-
-/** Compact Indian axis labels: ₹1.2Cr, ₹45L, ₹12K (display only). */
-function compactINR(n: number) {
-  if (n >= 1e7) return `₹${(n / 1e7).toFixed(1).replace(/\.0$/, '')}Cr`;
-  if (n >= 1e5) return `₹${(n / 1e5).toFixed(1).replace(/\.0$/, '')}L`;
-  if (n >= 1e3) return `₹${(n / 1e3).toFixed(0)}K`;
-  return `₹${n}`;
-}
-
-const monthLabel = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { month: 'short', year: '2-digit' });
+// Categorical slots 1-2; the values for light and dark are in index.css.
+const SERIES_EXPENSE = 'var(--chart-1)';
+const SERIES_INCOME = 'var(--chart-2)';
+const tooltipStyle = {
+  contentStyle: { background: 'var(--color-surface)', border: '1px solid var(--color-slate-200)', borderRadius: 10, fontSize: 13 },
+  labelStyle: { color: 'var(--color-slate-900)', fontWeight: 600 },
+  itemStyle: { color: 'var(--color-slate-700)' },
+};
 
 export function ReportsPage() {
   const { current, can } = useWorkspace();
@@ -42,6 +39,16 @@ export function ReportsPage() {
     ]);
     return { summaries: must(summaries), categories: must(categories), months: must(months), vendors: must(vendors) };
   }, [businessId, from, to, project]);
+  const insights =
+    data.status === 'ready'
+      ? buildSpendingInsights(
+          data.data.months,
+          data.data.categories,
+          data.data.summaries.filter((summary) => !project || summary.project_id === project),
+          from,
+          to,
+        )
+      : [];
 
   return (
     <>
@@ -67,7 +74,7 @@ export function ReportsPage() {
                 setFrom(fy.from);
                 setTo(fy.to);
               }}
-              className="min-h-11 rounded-lg px-3 text-sm font-medium text-amber-700 hover:bg-amber-50"
+              className="min-h-11 rounded-lg px-3 text-sm font-medium text-link hover:bg-brand-50"
             >
               Current {fy.label}
             </button>
@@ -79,6 +86,31 @@ export function ReportsPage() {
       {data.status === 'error' && <Alert tone="error">{data.error}</Alert>}
       {data.status === 'ready' && (
         <div className="space-y-6">
+          <Card>
+            <h2 className="font-semibold">Spending insights</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Explainable checks on approved expenses. These are threshold-based signals, not forecasts or AI-generated recommendations.
+            </p>
+            {insights.length > 0 ? (
+              <ul className="mt-3 space-y-2">
+                {insights.map((insight) => (
+                  <li
+                    key={insight.id}
+                    className={`rounded-lg px-3 py-2 text-sm ${
+                      insight.tone === 'warning' ? 'bg-amber-50 text-amber-900' : 'bg-sky-50 text-sky-900'
+                    }`}
+                  >
+                    {insight.message}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm text-slate-600">
+                No threshold-based signals for this selection. Spend-spike checks need four complete months; budget alerts are shown only when you can view budgets.
+              </p>
+            )}
+          </Card>
+
           <Card>
             <h2 className="font-semibold">Projects: budget and spending (all time)</h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -146,10 +178,10 @@ export function ReportsPage() {
                         data={data.data.categories.map((c) => ({ name: categoryLabel(c.category), value: Number(c.total), label: formatINR(c.total) }))}
                         margin={{ left: 8, right: 16 }}
                       >
-                        <CartesianGrid horizontal={false} stroke="#e2e8f0" />
-                        <XAxis type="number" tickFormatter={compactINR} tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                        <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 12, fill: '#334155' }} axisLine={false} tickLine={false} />
-                        <Tooltip cursor={{ fill: '#f1f5f9' }} formatter={(_v, _n, item) => [item.payload.label, 'Spent']} />
+                        <CartesianGrid horizontal={false} stroke="var(--chart-grid)" />
+                        <XAxis type="number" tickFormatter={compactINR} tick={{ fontSize: 12, fill: 'var(--chart-tick)' }} axisLine={false} tickLine={false} />
+                        <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 12, fill: 'var(--chart-label)' }} axisLine={false} tickLine={false} />
+                        <Tooltip {...tooltipStyle} cursor={{ fill: 'var(--chart-cursor)' }} formatter={(_v, _n, item) => [item.payload.label, 'Spent']} />
                         <Bar dataKey="value" fill={SERIES_EXPENSE} radius={[0, 4, 4, 0]} barSize={16} />
                       </BarChart>
                     </ResponsiveContainer>
@@ -180,7 +212,7 @@ export function ReportsPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={data.data.months.map((m) => ({
-                          month: monthLabel(m.month),
+                          month: shortMonth(m.month),
                           Expenses: Number(m.expenses),
                           Income: Number(m.income),
                           expensesLabel: formatINR(m.expenses),
@@ -188,14 +220,15 @@ export function ReportsPage() {
                         }))}
                         barGap={2}
                       >
-                        <CartesianGrid vertical={false} stroke="#e2e8f0" />
-                        <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                        <YAxis tickFormatter={compactINR} tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} width={56} />
+                        <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
+                        <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--chart-tick)' }} axisLine={false} tickLine={false} />
+                        <YAxis tickFormatter={compactINR} tick={{ fontSize: 12, fill: 'var(--chart-tick)' }} axisLine={false} tickLine={false} width={56} />
                         <Tooltip
-                          cursor={{ fill: '#f1f5f9' }}
+                          {...tooltipStyle}
+                          cursor={{ fill: 'var(--chart-cursor)' }}
                           formatter={(_v, name, item) => [name === 'Expenses' ? item.payload.expensesLabel : item.payload.incomeLabel, name]}
                         />
-                        <Legend iconType="square" wrapperStyle={{ fontSize: 12, color: '#334155' }} />
+                        <Legend iconType="square" formatter={(name) => <span className="text-slate-700">{name}</span>} wrapperStyle={{ fontSize: 12, color: 'var(--chart-label)' }} />
                         <Bar dataKey="Expenses" fill={SERIES_EXPENSE} radius={[4, 4, 0, 0]} maxBarSize={18} />
                         <Bar dataKey="Income" fill={SERIES_INCOME} radius={[4, 4, 0, 0]} maxBarSize={18} />
                       </BarChart>
@@ -212,7 +245,7 @@ export function ReportsPage() {
                     <tbody className="divide-y divide-slate-100 tabular-nums">
                       {data.data.months.map((m) => (
                         <tr key={m.month}>
-                          <td className="py-1.5">{monthLabel(m.month)}</td>
+                          <td className="py-1.5">{shortMonth(m.month)}</td>
                           <td className="py-1.5 text-right">{formatINR(m.expenses)}</td>
                           <td className="py-1.5 text-right">{formatINR(m.income)}</td>
                         </tr>
