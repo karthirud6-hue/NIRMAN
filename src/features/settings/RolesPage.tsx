@@ -157,7 +157,7 @@ function RoleCard({ role, permissions, onSaved }: { role: Role; permissions: Per
               >
                 <input
                   type="checkbox"
-                  className="mt-1 size-5 accent-amber-600"
+                  className="mt-1 size-5 accent-brand-600"
                   checked={selected.has(p.key)}
                   disabled={locked}
                   onChange={() => toggle(p.key)}

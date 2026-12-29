@@ -162,7 +162,7 @@ export function AdminPage() {
                 Users → Add user → Create new user, tick "Auto confirm").
               </p>
               <label className="flex min-h-11 items-center gap-3 text-sm">
-                <input type="checkbox" name="is_demo" className="size-5 accent-amber-600" />
+                <input type="checkbox" name="is_demo" className="size-5 accent-brand-600" />
                 Demo workspace (sample data only; shown with a banner)
               </label>
               <Button type="submit" loading={saving}>

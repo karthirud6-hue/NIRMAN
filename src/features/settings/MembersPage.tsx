@@ -89,7 +89,7 @@ export function MembersPage() {
                             'Role updated.',
                           )
                         }
-                        className="min-h-11 rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                        className="min-h-11 rounded-lg border border-slate-300 bg-surface px-2 text-sm"
                       >
                         {data.data.roles.map((r) => (
                           <option key={r.id} value={r.id}>
