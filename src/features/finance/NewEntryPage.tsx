@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Sparkles } from 'lucide-react';
 import { z } from 'zod';
 import { Alert, Button, Card, PageHeader, SelectField, Spinner, TextField } from '../../components/ui';
 import { friendlyError } from '../../lib/errors';
 import { todayIST } from '../../lib/format';
+import { suggestCategory, trainCategoryModel } from '../../lib/ml/categoryModel';
 import { decimalArg, parseMoneyInput } from '../../lib/money';
 import { db } from '../../lib/supabase';
 import { must, useAsync } from '../../lib/useAsync';
@@ -13,7 +14,7 @@ import { useOnlineStatus } from '../../lib/useOnlineStatus';
 import { fieldErrors } from '../auth/schemas';
 import { useWorkspace } from '../workspace/WorkspaceProvider';
 import { formField } from '../projects/shared';
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, type EntryType } from './constants';
+import { categoryLabel, EXPENSE_CATEGORIES, INCOME_CATEGORIES, type EntryType } from './constants';
 
 const entrySchema = z.object({
   project_id: z.uuid('Choose a project'),
@@ -44,6 +45,9 @@ export function NewEntryPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const [category, setCategory] = useState('');
+  const [description, setDescription] = useState('');
+
   const allowed = type === 'income' ? can('finance.create_income') : can('finance.create_expense');
 
   const options = useAsync(async () => {
@@ -56,6 +60,23 @@ export function NewEntryPage() {
     ]);
     return { projects: must(projects), vendors: must(vendors) };
   }, [businessId, type]);
+
+  // Past entries only sharpen the suggestions, so a failed load is ignored: the starter words still work.
+  const history = useAsync(async () => {
+    if (type !== 'expense') return [];
+    return must(
+      await db()
+        .from('financial_entries')
+        .select('description, category')
+        .eq('business_id', businessId)
+        .eq('entry_type', 'expense')
+        .eq('status', 'approved')
+        .order('transaction_date', { ascending: false })
+        .limit(500),
+    );
+  }, [businessId, type]);
+  const model = useMemo(() => (type === 'expense' ? trainCategoryModel(history.data ?? []) : null), [type, history.data]);
+  const suggestion = model && suggestCategory(model, description);
 
   if (!allowed) {
     return <Alert tone="error">You do not have permission to record {type === 'income' ? 'income' : 'expenses'}.</Alert>;
@@ -194,7 +215,31 @@ export function NewEntryPage() {
               max={todayIST()}
               error={errors.transaction_date}
             />
-            <SelectField label="Category" name="category" defaultValue="" error={errors.category}>
+            <div className="sm:col-span-2">
+              <TextField
+                label="Description"
+                name="description"
+                placeholder={type === 'expense' ? 'e.g. 50 bags OPC cement' : 'e.g. RA bill 2 from client'}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                error={errors.description}
+              />
+              {suggestion && suggestion.label !== category && (
+                <div role="status" className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+                  <button
+                    type="button"
+                    onClick={() => setCategory(suggestion.label)}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-50 px-4 font-medium text-link ring-1 ring-brand-100 hover:bg-brand-100"
+                  >
+                    <Sparkles className="size-4" aria-hidden /> Use category: {categoryLabel(suggestion.label)}
+                  </button>
+                  <span className="text-xs">
+                    {Math.min(99, Math.round(suggestion.confidence * 100))}% sure, from “{suggestion.evidence.slice(0, 3).join(', ')}”
+                  </span>
+                </div>
+              )}
+            </div>
+            <SelectField label="Category" name="category" value={category} onChange={(e) => setCategory(e.target.value)} error={errors.category}>
               <option value="" disabled>
                 Choose a category
               </option>
@@ -232,16 +277,9 @@ export function NewEntryPage() {
                   accept="image/jpeg,image/png,image/webp,application/pdf"
                   className="mt-1 block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:font-semibold"
                 />
-                {errors.bill && <p className="mt-1 text-sm text-red-600">{errors.bill}</p>}
+                {errors.bill && <p className="mt-1 text-sm text-red-700">{errors.bill}</p>}
               </div>
             )}
-            <TextField
-              label="Description"
-              name="description"
-              placeholder={type === 'expense' ? 'e.g. 50 bags OPC cement' : 'e.g. RA bill 2 from client'}
-              error={errors.description}
-              className="sm:col-span-2"
-            />
             <div className="sm:col-span-2">
               <Button type="submit" loading={saving} disabled={!online} className="w-full sm:w-auto">
                 {type === 'expense' ? 'Submit expense' : 'Save income'}
